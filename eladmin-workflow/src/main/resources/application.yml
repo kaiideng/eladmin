@@ -1,0 +1,16 @@
+# 工作流模块配置
+workflow:
+  # 流程引擎配置
+  engine:
+    # 是否启用流程引擎
+    enabled: true
+    # 异步执行线程数
+    async-thread-count: 10
+  # 表单配置
+  form:
+    # 支持的表单类型
+    supported-types: [input, select, radio, checkbox, textarea, date, datetime, upload]
+  # 权限配置
+  permission:
+    # 支持的权限类型
+    supported-types: [user, role, dept]
