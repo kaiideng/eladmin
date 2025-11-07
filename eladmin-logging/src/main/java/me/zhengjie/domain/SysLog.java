@@ -72,6 +72,15 @@ public class SysLog implements Serializable {
     @ApiModelProperty(value = "异常详细")
     private byte[] exceptionDetail;
 
+    @ApiModelProperty(value = "操作前数据")
+    private String beforeData;
+
+    @ApiModelProperty(value = "操作后数据")
+    private String afterData;
+
+    @ApiModelProperty(value = "模块")
+    private String module;
+
     /** 创建日期 */
     @CreationTimestamp
     @ApiModelProperty(value = "创建日期：yyyy-MM-dd HH:mm:ss")

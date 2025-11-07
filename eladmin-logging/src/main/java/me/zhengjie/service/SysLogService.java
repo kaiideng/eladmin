@@ -75,6 +75,13 @@ public interface SysLogService {
     Object findByErrDetail(Long id);
 
     /**
+     * 查询日志详情
+     * @param id 日志ID
+     * @return SysLog
+     */
+    SysLog findById(Long id);
+
+    /**
      * 导出日志
      * @param sysLogs 待导出的数据
      * @param response /

@@ -105,6 +105,7 @@ public class SysLogServiceImpl implements SysLogService {
         sysLog.setParams(JSON.toJSONString(params));
         sysLog.setBrowser(browser);
         sysLog.setDescription(aopLog.value());
+        sysLog.setModule(aopLog.module());
 
         // 如果没有获取到用户名，尝试从参数中获取
         if(StringUtils.isBlank(sysLog.getUsername())){
@@ -177,6 +178,7 @@ public class SysLogServiceImpl implements SysLogService {
             map.put("用户名", sysLog.getUsername());
             map.put("IP", sysLog.getRequestIp());
             map.put("IP来源", sysLog.getAddress());
+            map.put("模块", sysLog.getModule());
             map.put("描述", sysLog.getDescription());
             map.put("浏览器", sysLog.getBrowser());
             map.put("请求耗时/毫秒", sysLog.getTime());
@@ -197,5 +199,10 @@ public class SysLogServiceImpl implements SysLogService {
     @Transactional(rollbackFor = Exception.class)
     public void delAllByInfo() {
         logRepository.deleteByLogType("INFO");
+    }
+
+    @Override
+    public SysLog findById(Long id) {
+        return logRepository.findById(id).orElse(null);
     }
 }

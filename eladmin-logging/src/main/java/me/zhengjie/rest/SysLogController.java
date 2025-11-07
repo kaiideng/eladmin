@@ -19,9 +19,11 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import me.zhengjie.annotation.Log;
+import me.zhengjie.domain.SysLog;
 import me.zhengjie.service.SysLogService;
 import me.zhengjie.service.dto.SysLogQueryCriteria;
 import me.zhengjie.service.dto.SysLogSmallDto;
+import me.zhengjie.utils.DiffUtil;
 import me.zhengjie.utils.PageResult;
 import me.zhengjie.utils.SecurityUtils;
 import org.springframework.data.domain.Pageable;
@@ -31,6 +33,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Map;
 
 /**
  * @author Zheng Jie
@@ -90,6 +93,32 @@ public class SysLogController {
     @PreAuthorize("@el.check()")
     public ResponseEntity<Object> queryErrorLogDetail(@PathVariable Long id){
         return new ResponseEntity<>(sysLogService.findByErrDetail(id), HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/{id}")
+    @ApiOperation("日志详情查询")
+    @PreAuthorize("@el.check()")
+    public ResponseEntity<SysLog> queryLogDetail(@PathVariable Long id){
+        return new ResponseEntity<>(sysLogService.findById(id), HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/{id}/diff")
+    @ApiOperation("日志差异对比")
+    @PreAuthorize("@el.check()")
+    public ResponseEntity<Map<String, Object>> queryLogDiff(@PathVariable Long id){
+        SysLog sysLog = sysLogService.findById(id);
+        Map<String, Object> diffResult = DiffUtil.compareJson(sysLog.getBeforeData(), sysLog.getAfterData());
+        return new ResponseEntity<>(diffResult, HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/{id}/diff/html")
+    @ApiOperation("日志差异对比HTML")
+    @PreAuthorize("@el.check()")
+    public ResponseEntity<String> queryLogDiffHtml(@PathVariable Long id){
+        SysLog sysLog = sysLogService.findById(id);
+        Map<String, Object> diffResult = DiffUtil.compareJson(sysLog.getBeforeData(), sysLog.getAfterData());
+        String html = DiffUtil.generateHtmlDiff(diffResult);
+        return new ResponseEntity<>(html, HttpStatus.OK);
     }
     @DeleteMapping(value = "/del/error")
     @Log("删除所有ERROR日志")
